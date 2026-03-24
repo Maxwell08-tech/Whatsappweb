@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mbuzi MD Pairing</title>
+    <style>
+        body {
+            background: black;
+            color: lime;
+            text-align: center;
+            font-family: monospace;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 18px;
+            margin: 10px;
+        }
+        button {
+            background: lime;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🐐 MBUZI MD PAIRING</h1>
+
+<input type="text" id="number" placeholder="2547XXXXXXXX">
+<br>
+<button onclick="pair()">Generate Code</button>
+
+<h2 id="output"></h2>
+
+<script>
+async function pair() {
+    const number = document.getElementById("number").value;
+    document.getElementById("output").innerText = "Generating...";
+
+    const res = await fetch("/pair", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ number })
+    });
+
+    const data = await res.json();
+
+    if (data.code) {
+        document.getElementById("output").innerText = "CODE: " + data.code;
+    } else {
+        document.getElementById("output").innerText = data.error || "Error";
+    }
+}
+</script>
+
+</body>
+</html>
